@@ -1,37 +1,40 @@
-/* Silent decorative preview; suspend playback off screen and for reduced motion. */
+/* Play the decorative preview once, for less than five seconds. */
 (() => {
     const video = document.querySelector("[data-preview-video]");
-    if (!video) return;
+    if (!video || !("IntersectionObserver" in window)) return;
 
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
-    video.muted = true;
-    video.autoplay = false;
-    video.pause();
+    let started = false;
+    let stopTimer;
+
+    function stopPlayback() {
+        clearTimeout(stopTimer);
+        video.pause();
+    }
 
     function syncPlayback() {
         if (motion.matches || !inView || document.hidden) {
-            video.pause();
-        } else {
-            // Autoplay restrictions can leave the decorative poster visible.
-            video.play().catch(() => {});
+            stopPlayback();
+        } else if (!started) {
+            started = true;
+            video.play().catch(stopPlayback);
         }
     }
 
+    video.addEventListener("playing", () => {
+        if (motion.matches || !inView || document.hidden) {
+            stopPlayback();
+            return;
+        }
+        stopTimer = setTimeout(stopPlayback, 4500);
+    }, { once: true });
     document.addEventListener("visibilitychange", syncPlayback);
     motion.addEventListener("change", syncPlayback);
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                inView = entry.isIntersecting;
-                syncPlayback();
-            },
-            { threshold: 0.15 },
-        );
-        observer.observe(video);
-    } else {
-        inView = true;
+    const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
         syncPlayback();
-    }
+    }, { threshold: 0.15 });
+    observer.observe(video);
 })();
