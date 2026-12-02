@@ -915,6 +915,17 @@ dialog::backdrop {
 }
 /* Responsive and accessibility: (max-width: 44rem) */
 @media (max-width: 44rem) {
+    .site-header {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+    .site-header nav {
+        margin-inline-start: 0;
+    }
+    .site-header ul {
+        justify-content: center;
+    }
     .hero,
     .service-grid,
     .project-grid,
@@ -942,6 +953,11 @@ dialog::backdrop {
         width: min(100%, var(--intro-width));
         justify-content: center;
         text-align: center;
+    }
+    .hero-actions .button {
+        width: 100%;
+        min-height: 3rem;
+        font-size: 1rem;
     }
     .services > div:first-child {
         text-align: center;
