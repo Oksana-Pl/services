@@ -268,6 +268,11 @@ figcaption {
     gap: 1rem 2rem;
     margin-top: 2rem;
 }
+.case > .case-links:last-child,
+.case > .velora-cta:last-child > .case-links:last-child {
+    justify-content: center;
+    margin-inline: 0;
+}
 .case-links .button {
     margin-top: 0;
 }
@@ -969,6 +974,16 @@ dialog::backdrop {
     .contact-layout {
         grid-template-columns: minmax(0, 1fr);
     }
+    .case > .case-links:last-child,
+    .case > .velora-cta:last-child > .case-links:last-child {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    :is(.case > .case-links:last-child, .case > .velora-cta:last-child > .case-links:last-child) > .button {
+        width: 100%;
+    }
     .review-list {
         grid-auto-columns: 100%;
     }
@@ -1177,26 +1192,20 @@ dialog::backdrop {
 .case-registration p {
     margin-inline: auto;
 }
-.case-registration-gallery {
-    --registration-gap: clamp(0.75rem, 2vw, 1.5rem);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: var(--registration-gap);
+.case-screen-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
     margin-block: 1.5rem;
 }
-.case-registration-gallery figure {
-    flex: 0 1 13.125rem;
+.case-source-section .case-screen-pair figure {
     min-width: 0;
-    max-width: calc((100% - var(--registration-gap)) / 2);
     margin: 0;
 }
-.case-registration-gallery img {
-    aspect-ratio: 780 / 1876;
-    object-fit: contain;
-    object-position: top;
-    background: #101211;
+.case-registration .case-screen-pair {
+    max-width: 27.75rem;
+    margin-inline: auto;
 }
 .case-source-section p + p {
     margin-top: 1rem;
