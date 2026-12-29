@@ -1171,6 +1171,33 @@ dialog::backdrop {
 .case-source-section figure {
     margin-block: 1.5rem;
 }
+.case-registration {
+    text-align: center;
+}
+.case-registration p {
+    margin-inline: auto;
+}
+.case-registration-gallery {
+    --registration-gap: clamp(0.75rem, 2vw, 1.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--registration-gap);
+    margin-block: 1.5rem;
+}
+.case-registration-gallery figure {
+    flex: 0 1 13.125rem;
+    min-width: 0;
+    max-width: calc((100% - var(--registration-gap)) / 2);
+    margin: 0;
+}
+.case-registration-gallery img {
+    aspect-ratio: 780 / 1876;
+    object-fit: contain;
+    object-position: top;
+    background: #101211;
+}
 .case-source-section p + p {
     margin-top: 1rem;
 }
